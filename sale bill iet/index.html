@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Bill Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="https://ugyan.in/wp-content/uploads/2023/07/Untitled-design-98.png" alt="Logo" class="logo" />
+      <div>
+        <h2>UGYAN EDUTECH PVT LTD</h2>
+        <p>6 Th Floor, Sigma Tech Park Gamma, Sigma Tech Park, Whitefield Main Rd,Bengaluru, Karnataka 560066</p>
+        <p>GSTIN: GST:29AADCU5560H1Z2</p>
+      </div>
+    </div>
+
+    <h1>🧾 Sales Bill</h1>
+
+    <div class="customer-info">
+      <input type="text" id="customerName" placeholder="Customer Name">
+      <input type="text" id="customerPhone" placeholder="Phone Number">
+    </div>
+
+    <div class="item-entry">
+      <input type="text" id="itemName" placeholder="Item Name">
+      <input type="number" id="itemQty" placeholder="Qty" min="1">
+      <input type="number" id="itemPrice" placeholder="Price" min="0">
+      <button onclick="addItem()">➕ Add Item</button>
+    </div>
+
+    <table id="billTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+          <th>❌</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="total">
+      <p>Subtotal: ₹<span id="subtotal">0</span></p>
+      <p>GST (18%): ₹<span id="gst">0</span></p>
+      <strong>Total Amount: ₹<span id="totalAmount">0</span></strong>
+    </div>
+
+    <div class="btn-group">
+      <button onclick="window.print()">🖨️ Print</button>
+      <button onclick="downloadPDF()">⬇️ Download PDF</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
